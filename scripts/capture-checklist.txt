@@ -1,0 +1,10 @@
+[ ] Select interface
+[ ] Start capture
+[ ] Generate authorized test traffic
+[ ] Stop and save .pcapng
+[ ] Record source/destination IPs
+[ ] Record ports
+[ ] Analyze DNS
+[ ] Analyze TCP handshake
+[ ] Analyze HTTP if present
+[ ] Document findings
