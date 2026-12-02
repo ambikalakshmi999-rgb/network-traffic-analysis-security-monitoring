@@ -1,3 +1,4 @@
 *.pcap
 *.pcapng
 !captures/.gitkeep
+!captures/dns-and-tcp.pcap

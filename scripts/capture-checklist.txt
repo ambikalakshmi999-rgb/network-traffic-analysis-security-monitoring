@@ -1,10 +1,13 @@
-[ ] Select interface
-[ ] Start capture
-[ ] Generate authorized test traffic
-[ ] Stop and save .pcapng
-[ ] Record source/destination IPs
-[ ] Record ports
-[ ] Analyze DNS
-[ ] Analyze TCP handshake
-[ ] Analyze HTTP if present
-[ ] Document findings
+Before recording
+[ ] Identify the device and interface you have permission to observe.
+[ ] Pick one action to perform and note the local start time.
+
+During the recording
+[ ] Start the capture, perform the action once, stop, and note the elapsed time.
+[ ] Keep the raw file local. A DNS cache hit or an existing connection may change what appears.
+
+While writing up
+[ ] Record the frame numbers for a question and its matching response, if present.
+[ ] Follow one TCP stream, noting direction, flags and relative times.
+[ ] Tie each observation to its frames. State where the trace ends.
+[ ] Redact names and addresses from anything you intend to share.
