@@ -1,27 +1,25 @@
-# Network Traffic Analysis & Security Monitoring
+# Network traffic analysis notebook
 
-Practical Wireshark project for analyzing authorized lab traffic, TCP/IP, DNS, HTTP/HTTPS metadata, endpoints and ports.
+How much of a page visit can you actually see in a short trace? The [five-frame capture](captures/dns-and-tcp.pcap) contains one DNS lookup and the opening of a TCP connection. It was assembled for this exercise using example addresses and `library.example`.
 
-## Lab exercises
-1. Capture your own browser/DNS traffic.
-2. Inspect TCP three-way handshakes.
-3. Identify source/destination IPs and ports.
-4. Analyze DNS queries/responses.
-5. Apply Wireshark display filters.
-6. Document observations and security findings.
+## Follow the five frames
 
-## Useful filters
-```text
-dns
-tcp
-http
-tcp.port == 80
-tcp.port == 443
-ip.addr == YOUR-LAB-IP
-ip.src == YOUR-LAB-IP
-ip.dst == YOUR-LAB-IP
+Open the file in Wireshark. Each filter below goes in the **display filter** bar.
+
+| Question | Filter | What to inspect |
+|---|---|---|
+| What name did the client look up? | `dns` | Compare the question in frame 1 with the answer in frame 2. |
+| Did the answer match the next destination? | `ip.addr == 192.0.2.80` | Compare the DNS answer with the destination of frame 3. |
+| Which side acknowledged first? | `tcp.stream eq 0` | Follow the flags and relative sequence numbers in frames 3–5. |
+
+The [worked notes](reports/traffic-analysis-report.md) show the frame numbers and timing. The capture ends before either side sends application data.
+
+## Read it from a terminal
+
+With TShark installed, this command prints the frame numbers, relative timestamps and protocol summaries for the same file:
+
+```sh
+tshark -r captures/dns-and-tcp.pcap -n -t r
 ```
 
-HTTPS payloads are normally encrypted; analyze metadata such as addresses, ports, TLS handshakes and timing.
-
-Only capture traffic you own or are explicitly authorized to analyze.
+For a separate capture of traffic you are authorized to record, use the [capture checklist](scripts/capture-checklist.txt). Raw personal captures stay out of version control under the existing ignore rules.
